@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Verification - Your Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <span>Your Bank</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>KYC Verification</h1>
+                <p class="subtitle">Please provide the following documents to complete your verification.</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+
+            <form id="kyc-form" class="form-content">
+                <div id="step-1" class="form-step active">
+                    <div class="upload-item" data-group="photo">
+                        <h3><i class="fas fa-user-circle"></i> Your Photo</h3>
+                        <div class="preview-container">
+                            <img id="photo-preview" class="preview-image" src="{{ url_for('static', filename='img/selfie-placeholder.png') }}" alt="Photo Preview">
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn-secondary upload-btn"><i class="fas fa-upload"></i> Upload</button>
+                            <button type="button" class="btn-primary open-camera-btn"><i class="fas fa-camera"></i> Camera</button>
+                            <button type="button" class="btn-danger retake-btn" style="display:none;"><i class="fas fa-redo"></i> Retake</button>
+                        </div>
+                        <input type="file" name="photo" class="file-input" accept="image/jpeg,image/png,application/pdf">
+                        <input type="hidden" name="photo" class="data-input" disabled>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn-primary next-step">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div id="step-2" class="form-step">
+                    <div class="upload-item" data-group="id_proof_front">
+                        <h3><i class="fas fa-id-card"></i> ID Front Side</h3>
+                        <div class="preview-container">
+                            <img id="id_proof_front-preview" class="preview-image" src="{{ url_for('static', filename='img/id-placeholder.png') }}" alt="ID Front Preview">
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn-secondary upload-btn"><i class="fas fa-upload"></i> Upload</button>
+                            <button type="button" class="btn-primary open-camera-btn"><i class="fas fa-camera"></i> Camera</button>
+                            <button type="button" class="btn-danger retake-btn" style="display:none;"><i class="fas fa-redo"></i> Retake</button>
+                        </div>
+                        <input type="file" name="id_proof_front" class="file-input" accept="image/jpeg,image/png,application/pdf">
+                        <input type="hidden" name="id_proof_front" class="data-input" disabled>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn-secondary prev-step"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" class="btn-primary next-step">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div id="step-3" class="form-step">
+                    <div class="upload-item" data-group="id_proof_back">
+                        <h3><i class="fas fa-id-card-alt"></i> ID Back Side</h3>
+                        <div class="preview-container">
+                            <img id="id_proof_back-preview" class="preview-image" src="{{ url_for('static', filename='img/id-placeholder.png') }}" alt="ID Back Preview">
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn-secondary upload-btn"><i class="fas fa-upload"></i> Upload</button>
+                            <button type="button" class="btn-primary open-camera-btn"><i class="fas fa-camera"></i> Camera</button>
+                            <button type="button" class="btn-danger retake-btn" style="display:none;"><i class="fas fa-redo"></i> Retake</button>
+                        </div>
+                        <input type="file" name="id_proof_back" class="file-input" accept="image/jpeg,image/png,application/pdf">
+                        <input type="hidden" name="id_proof_back" class="data-input" disabled>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn-secondary prev-step"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" class="btn-primary next-step">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div id="step-4" class="form-step">
+                    <div class="upload-item" data-group="signature">
+                        <h3><i class="fas fa-signature"></i> Your Signature</h3>
+                        <div class="preview-container">
+                            <img id="signature-preview" class="preview-image" src="{{ url_for('static', filename='img/signature-placeholder.png') }}" alt="Signature Preview">
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn-secondary upload-btn"><i class="fas fa-upload"></i> Upload</button>
+                            <button type="button" class="btn-primary open-camera-btn"><i class="fas fa-camera"></i> Camera</button>
+                            <button type="button" class="btn-danger retake-btn" style="display:none;"><i class="fas fa-redo"></i> Retake</button>
+                        </div>
+                        <input type="file" name="signature" class="file-input" accept="image/jpeg,image/png,application/pdf">
+                        <input type="hidden" name="signature" class="data-input" disabled>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn-secondary prev-step"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="submit" class="submit-btn" disabled>
+                            <span class="btn-text">Submit KYC</span>
+                            <div class="loading-spinner" style="display: none;"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <input type="hidden" name="geolocation" id="geolocation-input">
+            </form>
+
+            <div id="message" class="message-container"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Your Bank. All rights reserved.</p>
+            <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Camera Modal -->
+    <div id="camera-modal" class="modal">
+        <div class="modal-content">
+            <video id="modal-video" class="modal-video" autoplay playsinline></video>
+            <canvas id="modal-canvas" style="display:none;"></canvas>
+            <div class="modal-controls">
+                <button type="button" id="modal-capture-btn" class="btn-primary"><i class="fas fa-camera"></i> Capture</button>
+                <button type="button" id="modal-cancel-btn" class="btn-secondary"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

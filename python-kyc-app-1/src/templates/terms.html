@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eKYC Terms & Guidelines - Your Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/terms.css') }}">
+</head>
+<body>
+    <div class="terms-container">
+        <div class="terms-card">
+            <div class="terms-header">
+                <i class="fas fa-shield-alt"></i>
+                <h1>eKYC Security Guidelines</h1>
+                <p class="subtitle">Please read and accept the following terms and guidelines</p>
+            </div>
+
+            <div class="terms-content">
+                <div class="guideline-section">
+                    <h3><i class="fas fa-camera"></i> Photo Guidelines</h3>
+                    <ul>
+                        <li>Dear user, click your image having <strong>white background</strong></li>
+                        <li>Ensure good lighting and clear visibility</li>
+                        <li>Retake the photo if not clear</li>
+                        <li>Face should be clearly visible without any obstructions</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-section">
+                    <h3><i class="fas fa-id-card"></i> Document Upload Guidelines</h3>
+                    <ul>
+                        <li>While uploading documents, use <strong>white background</strong> for more desired results</li>
+                        <li>Upload size should be less than <strong>2 MB</strong></li>
+                        <li>Ensure documents are clear and readable</li>
+                        <li>All text and details should be visible</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-section">
+                    <h3><i class="fas fa-signature"></i> Signature Guidelines</h3>
+                    <ul>
+                        <li>Signature must be done on <strong>white blank paper</strong></li>
+                        <li>Use black or blue ink for better visibility</li>
+                        <li>Ensure signature is clear and matches your official signature</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Location Permission</h3>
+                    <ul>
+                        <li>Allow your location for security verification</li>
+                        <li>This helps us verify your identity and prevent fraud</li>
+                        <li>Your location data is encrypted and secure</li>
+                    </ul>
+                </div>
+
+                <div class="terms-text">
+                    <h3><i class="fas fa-file-contract"></i> Terms and Conditions</h3>
+                    <p>By proceeding with eKYC verification, you agree to:</p>
+                    <ul>
+                        <li>Provide accurate and genuine documents</li>
+                        <li>Allow location access for security purposes</li>
+                        <li>Follow all the guidelines mentioned above</li>
+                        <li>Understand that false information may lead to account suspension</li>
+                    </ul>
+                </div>
+
+                <div class="checkbox-container">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="acceptTerms">
+                        <span class="checkmark"></span>
+                        I have read and accept all terms, conditions, and guidelines
+                    </label>
+                </div>
+
+                <div class="location-section">
+                    <h4><i class="fas fa-location-arrow"></i> Location Permission Required</h4>
+                    <p>Please allow location access to proceed with eKYC verification</p>
+                    <button type="button" id="allowLocationBtn" class="allow-btn" disabled>
+                        <i class="fas fa-map-marker-alt"></i> Allow Location & Proceed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const acceptTermsCheckbox = document.getElementById('acceptTerms');
+        const allowLocationBtn = document.getElementById('allowLocationBtn');
+
+        acceptTermsCheckbox.addEventListener('change', function() {
+            allowLocationBtn.disabled = !this.checked;
+        });
+
+        allowLocationBtn.addEventListener('click', function() {
+            if (!acceptTermsCheckbox.checked) {
+                alert('Please accept the terms and conditions first.');
+                return;
+            }
+
+            // Request location permission
+            if ('geolocation' in navigator) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        // Location granted, redirect to eKYC form
+                        window.location.href = '/kyc';
+                    },
+                    function(error) {
+                        alert('Location access is required to proceed with eKYC verification. Please allow location access and try again.');
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 0
+                    }
+                );
+            } else {
+                alert('Geolocation is not supported by this browser.');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h1>eKYC Submission Successful</h1>
+            <p class="subtitle">Dear customer your eKYC is completed thank you</p>
+        </div>
+
+        <div class="review-container">
+            <div class="review-section">
+                <h3 class="section-title"><i class="fas fa-user-circle"></i> Personal Information</h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="label">Name</span>
+                        <span class="value">{{ record.name or 'N/A' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Date of Birth</span>
+                        <span class="value">{{ record.dob or 'N/A' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Gender</span>
+                        <span class="value">{{ record.gender or 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <h3 class="section-title"><i class="fas fa-id-card"></i> ID Card Details</h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="label">ID Type</span>
+                        <span class="value">{{ record.id_type or 'N/A' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">ID Number</span>
+                        <span class="value">{{ record.id_number or 'N/A' }}</span>
+                    </div>
+                    <div class="detail-item full-width">
+                        <span class="label">Address</span>
+                        <span class="value">{{ record.address or 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <h3 class="section-title"><i class="fas fa-image"></i> Your Uploaded Documents</h3>
+                <div class="document-grid">
+                    {% if record.photo_url %}
+                    <div class="document-item">
+                        <span class="label">Your Photo</span>
+                        <div class="document-preview-container">
+                            <img src="{{ record.photo_url }}" alt="Customer Photo" class="document-preview" onclick="openImageModal(this.src, 'Your Photo')">
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <span>Click to enlarge</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if record.id_proof_front_url %}
+                    <div class="document-item">
+                        <span class="label">ID Front Side</span>
+                        <div class="document-preview-container">
+                            <img src="{{ record.id_proof_front_url }}" alt="ID Front" class="document-preview" onclick="openImageModal(this.src, 'ID Front Side')">
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <span>Click to enlarge</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if record.id_proof_back_url %}
+                    <div class="document-item">
+                        <span class="label">ID Back Side</span>
+                        <div class="document-preview-container">
+                            <img src="{{ record.id_proof_back_url }}" alt="ID Back" class="document-preview" onclick="openImageModal(this.src, 'ID Back Side')">
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <span>Click to enlarge</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if record.signature_url %}
+                    <div class="document-item">
+                        <span class="label">Your Signature</span>
+                        <div class="document-preview-container">
+                            <img src="{{ record.signature_url }}" alt="Signature" class="document-preview" onclick="openImageModal(this.src, 'Your Signature')">
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <span>Click to enlarge</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<!-- Image Modal for enlarged view -->
+<div id="imageModal" class="image-modal">
+    <div class="image-modal-content">
+        <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+        <img id="modalImage" class="modal-image">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+</div>
+
+<script>
+function openImageModal(src, caption) {
+    console.log('Opening modal with src:', src);
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+    
+    modal.style.display = 'block';
+    modalImage.src = src;
+    modalCaption.textContent = caption;
+    
+    // Add error handling for image loading
+    modalImage.onerror = function() {
+        console.error('Failed to load image:', src);
+        modalCaption.textContent = caption + ' (Image failed to load)';
+    };
+    
+    modalImage.onload = function() {
+        console.log('Image loaded successfully:', src);
+    };
+}
+
+function closeImageModal() {
+    document.getElementById('imageModal').style.display = 'none';
+}
+
+// Close modal when clicking outside the image
+window.onclick = function(event) {
+    const modal = document.getElementById('imageModal');
+    if (event.target == modal) {
+        closeImageModal();
+    }
+}
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeImageModal();
+    }
+});
+</script>
