@@ -5,4 +5,4 @@ services:
     plan: free
     branch: main
     buildCommand: ""
-    startCommand: gunicorn app:app
+    startCommand: gunicorn main:create_app()
