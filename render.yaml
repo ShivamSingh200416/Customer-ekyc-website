@@ -1,5 +1,5 @@
 services:
-  - type: static_site
+  - type: static
     name: ekyc-site
     plan: free
     buildCommand: npm run build
