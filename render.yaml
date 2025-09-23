@@ -3,6 +3,6 @@ services:
     name: ekyc-site
     env: python
     plan: free
+    branch: main
     buildCommand: ""
     startCommand: gunicorn app:app
-    branch: main
