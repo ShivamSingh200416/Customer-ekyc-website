@@ -1,0 +1,7 @@
+services:
+  - type: static_site
+    name: ekyc-site
+    plan: free
+    buildCommand: npm run build
+    staticPublishPath: build
+    branch: main
